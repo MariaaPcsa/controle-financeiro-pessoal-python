@@ -1,7 +1,7 @@
 from financeiro.dominio.relatorios import GeradorResumoFinanceiroAssincrono
 from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
 from financeiro.dominio.servico import GerenciadorTransacoes
-from financeiro.apresentacao.terminal import AplicacaoControleFinanceiro
+from financeiro.interface_usuario.terminal import AplicacaoControleFinanceiro
 
 
 def main() -> None:

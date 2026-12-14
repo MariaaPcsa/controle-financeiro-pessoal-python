@@ -78,7 +78,52 @@ Também verificam operações CRUD, entradas inválidas,
 alertas financeiros e comportamento do menu. Isso cobre os comportamentos
 testados, mas não representa uma medição percentual de cobertura de linhas.
 Os testes ficam separados por responsabilidade nas pastas
-`tests/apresentacao/`, `tests/dominio/` e `tests/infraestrutura/`.
+`tests/interface_usuario/`, `tests/dominio/` e `tests/infraestrutura/`.
+
+### Medir a cobertura dos testes
+
+Com o ambiente virtual ativado, instale o `coverage` e execute os testes com
+medição de cobertura:
+
+```powershell
+python -m pip install coverage
+python -m coverage erase
+python -m coverage run -m unittest discover -s tests -v
+python -m coverage report -m
+```
+
+Sem ativar o ambiente virtual:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install coverage
+.\.venv\Scripts\python.exe -m coverage erase
+.\.venv\Scripts\python.exe -m coverage run -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m coverage report -m
+```
+
+Para abrir um relatório detalhado no navegador:
+
+```powershell
+python -m coverage html
+Start-Process ".\htmlcov\index.html"
+```
+
+Sem ativar o ambiente virtual:
+
+```powershell
+.\.venv\Scripts\python.exe -m coverage html
+Start-Process ".\htmlcov\index.html"
+```
+
+Para exigir uma cobertura mínima de 100%:
+
+```powershell
+python -m coverage report --fail-under=100
+```
+
+Cobertura de 100% significa que todas as linhas mensuradas foram executadas
+pelos testes. Ela não garante que todas as situações e comportamentos possíveis
+estão corretamente testados.
 
 Para sair do ambiente virtual depois de usar o projeto:
 
@@ -113,9 +158,9 @@ cinco princípios **SOLID**:
 
 | Camada / módulo | Responsabilidade |
 |---|---|
-| Apresentação — `financeiro/apresentacao/` | Coordena o terminal, entrada, apresentação e operações CRUD. |
-| Coordenação — `financeiro/apresentacao/terminal.py` | Coordena o loop do menu e encaminha as ações. |
-| CRUD — `financeiro/apresentacao/controlador_crud_terminal.py` | Executa adicionar, listar, editar e excluir. |
+| Interface do usuário — `financeiro/interface_usuario/` | Coordena o terminal, entrada, apresentação e operações CRUD. |
+| Coordenação — `financeiro/interface_usuario/terminal.py` | Coordena o loop do menu e encaminha as ações. |
+| CRUD — `financeiro/interface_usuario/controlador_crud_terminal.py` | Executa adicionar, listar, editar e excluir. |
 | Domínio — `financeiro/dominio/` | Contém modelos, regras financeiras, validação e relatórios. |
 | Serviço — `financeiro/dominio/servico.py` | Aplica as regras do CRUD e coordena as operações financeiras. |
 | Repositório — `financeiro/infraestrutura/repositorio.py` | Implementa o armazenamento em memória em `RepositorioTransacoesEmMemoria`. |
@@ -127,7 +172,7 @@ A organização por pastas é:
 
 ```text
 financeiro/
-├── apresentacao/
+├── interface_usuario/
 │   ├── terminal.py
 │   ├── entrada_terminal.py
 │   ├── apresentador_terminal.py
@@ -142,7 +187,7 @@ financeiro/
     └── repositorio.py
 
 tests/
-├── apresentacao/
+├── interface_usuario/
 ├── dominio/
 └── infraestrutura/
 ```
@@ -180,8 +225,8 @@ arquitetura completa Clean Architecture ou Hexagonal**.
 
 | Conceito | Onde demonstrar |
 |---|---|
-| `if`, `elif`, `else` e `while` | `financeiro/apresentacao/terminal.py`: menu e repetição da aplicação |
-| Laço `for` | `financeiro/apresentacao/apresentador_terminal.py` e `financeiro/dominio/relatorios.py`: listagem e categorias |
+| `if`, `elif`, `else` e `while` | `financeiro/interface_usuario/terminal.py`: menu e repetição da aplicação |
+| Laço `for` | `financeiro/interface_usuario/apresentador_terminal.py` e `financeiro/dominio/relatorios.py`: listagem e categorias |
 | Strings e regex | `financeiro/dominio/validacao.py`: normalização e validação de valores e IDs |
 | Listas e tuplas | `financeiro/dominio/relatorios.py` filtra receitas/despesas em listas; o repositório retorna uma tupla |
 | Conjuntos e dicionários | `financeiro/dominio/modelos.py` define os tipos válidos em um conjunto; `financeiro/infraestrutura/repositorio.py` armazena por ID em dicionário |

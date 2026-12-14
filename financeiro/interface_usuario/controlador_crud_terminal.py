@@ -1,7 +1,7 @@
 import asyncio
 
-from financeiro.apresentacao.apresentador_terminal import ExibidorTerminal
-from financeiro.apresentacao.entrada_terminal import ColetorEntradaTerminal
+from financeiro.interface_usuario.apresentador_terminal import ExibidorTerminal
+from financeiro.interface_usuario.entrada_terminal import ColetorEntradaTerminal
 from financeiro.dominio.contratos import (
     ContratoGeradorResumo,
     ContratoServicoTransacoes,

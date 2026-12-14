@@ -28,7 +28,7 @@ SOLID sem adicionar API HTTP, banco de dados ou persistência em arquivos.
 controle_financeiro.py
 
 financeiro/
-├── apresentacao/
+├── interface_usuario/
 │   ├── terminal.py
 │   ├── entrada_terminal.py
 │   ├── apresentador_terminal.py
@@ -43,7 +43,7 @@ financeiro/
     └── repositorio.py
 
 tests/
-├── apresentacao/
+├── interface_usuario/
 ├── dominio/
 └── infraestrutura/
 ```
@@ -120,7 +120,7 @@ concretas e informa suas dependências aos componentes de domínio e apresentaç
 
 Os testes são separados pelas mesmas camadas da implementação:
 
-- `tests/apresentacao/`: terminal, entrada, apresentação e operações CRUD.
+- `tests/interface_usuario/`: terminal, entrada, apresentação e operações CRUD.
 - `tests/dominio/`: modelos, serviço, relatórios, validação e testes SOLID.
 - `tests/infraestrutura/`: repositório em memória.
 

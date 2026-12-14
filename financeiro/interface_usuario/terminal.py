@@ -2,9 +2,9 @@ import asyncio
 from decimal import Decimal
 from typing import Optional
 
-from financeiro.apresentacao.apresentador_terminal import ExibidorTerminal
-from financeiro.apresentacao.controlador_crud_terminal import GerenciadorOperacoesCrud
-from financeiro.apresentacao.entrada_terminal import ColetorEntradaTerminal
+from financeiro.interface_usuario.apresentador_terminal import ExibidorTerminal
+from financeiro.interface_usuario.controlador_crud_terminal import GerenciadorOperacoesCrud
+from financeiro.interface_usuario.entrada_terminal import ColetorEntradaTerminal
 from financeiro.dominio.contratos import (
     ContratoGeradorResumo,
     ContratoServicoTransacoes,

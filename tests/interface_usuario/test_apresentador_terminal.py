@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from decimal import Decimal
 from io import StringIO
 
-from financeiro.apresentacao.apresentador_terminal import ExibidorTerminal
+from financeiro.interface_usuario.apresentador_terminal import ExibidorTerminal
 from financeiro.dominio.modelos import Transacao, Usuario
 from financeiro.dominio.relatorios import ResumoFinanceiro
 

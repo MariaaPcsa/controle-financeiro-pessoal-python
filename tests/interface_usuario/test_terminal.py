@@ -7,7 +7,7 @@ from unittest.mock import patch
 from financeiro.dominio.modelos import Usuario
 from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
 from financeiro.dominio.servico import GerenciadorTransacoes
-from financeiro.apresentacao.terminal import AplicacaoControleFinanceiro
+from financeiro.interface_usuario.terminal import AplicacaoControleFinanceiro
 
 
 class TestAplicacaoControleFinanceiro(unittest.TestCase):
