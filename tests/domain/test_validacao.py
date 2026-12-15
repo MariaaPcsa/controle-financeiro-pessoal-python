@@ -1,7 +1,12 @@
 import unittest
 from decimal import Decimal
 
-from financeiro.domain.validacao import ler_id, ler_valor
+from financeiro.domain.validacao import (
+    ler_id,
+    ler_valor,
+    validar_texto,
+    validar_valor,
+)
 
 
 class TestValidacao(unittest.TestCase):
@@ -19,6 +24,21 @@ class TestValidacao(unittest.TestCase):
             with self.subTest(entrada=entrada):
                 with self.assertRaises(ValueError):
                     ler_id(entrada)
+
+    def test_validar_valor_texto_e_excecoes(self):
+        self.assertEqual(validar_valor(Decimal("25.50")), Decimal("25.50"))
+
+        for entrada in (Decimal("0"), Decimal("-1"), Decimal("NaN")):
+            with self.subTest(entrada=entrada):
+                with self.assertRaises(ValueError):
+                    validar_valor(entrada)
+
+        with self.assertRaises(ValueError):
+            validar_valor(None)
+
+        self.assertEqual(validar_texto("  Salário  ", "Descrição"), "Salário")
+        with self.assertRaises(ValueError):
+            validar_texto("   ", "Descrição")
 
 
 if __name__ == "__main__":

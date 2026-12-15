@@ -92,7 +92,7 @@ python -m coverage run -m unittest discover -s tests -v
 python -m coverage report -m
 ```
 
-### Sem ativar o ambiente virtual
+# Sem ativar o ambiente virtual:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install coverage
@@ -128,14 +128,12 @@ estão corretamente testados.
 Para sair do ambiente virtual depois de usar o projeto:
 
 ```powershell
-deactivate
-```
 
 ## Roteiro de demonstração
 
 Inicie a aplicação, informe seu nome e siga esta sequência no menu:
 
-1. Escolha `1` e cadastre `receita`, `2500`, `Salário`, `Trabalho`.
+1. Escolha `1` e cadastre `receita`, `2500`, `Trabalho`, `Salário`.
 2. Escolha `1` e cadastre `despesa`, `350,50`, `Aluguel`, `Moradia`.
 3. Escolha `2` para listar as duas transações.
 4. Escolha `5` para gerar o resumo financeiro assíncrono.
@@ -150,11 +148,11 @@ Inicie a aplicação, informe seu nome e siga esta sequência no menu:
 O projeto usa uma **arquitetura em camadas simples e modular** e aplica os
 cinco princípios **SOLID**:
 
-- **SRP:** view, controller, commands, serviço, validação e repositório têm responsabilidades separadas.
+- **SRP:** terminal, entrada, apresentação, CRUD, serviço, validação e repositório têm responsabilidades separadas.
 - **OCP:** novas implementações podem ser criadas a partir dos contratos sem alterar os consumidores.
 - **LSP:** `RepositorioTransacoesEmMemoria` e futuras implementações podem substituir `ContratoRepositorioTransacoes` mantendo o mesmo comportamento.
 - **ISP:** os contratos foram divididos em leitura, escrita, serviço financeiro e geração de resumo.
-- **DIP:** domain, view e controller dependem de contratos abstratos; `controle_financeiro.py` realiza a composição das implementações concretas.
+- **DIP:** apresentação e domínio dependem de contratos abstratos; `controle_financeiro.py` realiza a composição das implementações concretas.
 
 | Camada / módulo | Responsabilidade |
 |---|---|
@@ -209,8 +207,6 @@ ColetorEntradaTerminal + ExibidorTerminal
         ↓
 GerenciadorOperacoesCrud
         ↓
-Comandos de adicionar, editar ou excluir
-        ↓
 GerenciadorTransacoes (regras da aplicação)
         ↓
 RepositorioTransacoesEmMemoria (implementação)
@@ -241,8 +237,8 @@ arquitetura completa Clean Architecture ou Hexagonal**.
 | Funções | Validadores, formatador de moeda e cálculo de relatório |
 | Programação assíncrona | `financeiro/domain/relatorios.py` executa o cálculo com `asyncio.to_thread`; opção `5` aguarda o resultado |
 | SRP e separação de responsabilidades | Consulte [Arquitetura utilizada](#arquitetura-utilizada): cada módulo possui uma responsabilidade principal |
-| TDD e testes unitários | `tests/view/`, `tests/controller/`, `tests/domain/` e `tests/infrastructure/` testam cada responsabilidade usando `unittest` |
-| Organização de projeto | `financeiro/` separa view, controller, commands, domain e infrastructure; `controle_financeiro.py` é o ponto de entrada |
+| TDD e testes unitários | `tests/test_*.py` testam cada responsabilidade e o resumo assíncrono usando `unittest` |
+| Organização de projeto | `financeiro/` separa terminal, serviço, repositório, validação, modelos e relatórios; `controle_financeiro.py` é o ponto de entrada |
 | Aplicação de gestão financeira | O menu oferece o fluxo completo de cadastro, consulta, atualização, exclusão e resumo |
 
 O relatório assíncrono é um exemplo didático: o cálculo é enviado para uma

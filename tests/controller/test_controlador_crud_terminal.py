@@ -88,6 +88,17 @@ class TestGerenciadorOperacoesCrud(unittest.TestCase):
         self.assertTrue(confirmada)
         self.assertIn("Digite 's' para confirmar", saida.getvalue())
 
+    def test_exclusao_retorna_falha_do_servico(self):
+        saida = StringIO()
+        with patch.object(
+            self.servico, "excluir", return_value=False
+        ), patch(
+            "builtins.input", side_effect=["1", "s"]
+        ), redirect_stdout(saida):
+            self.controlador.excluir()
+
+        self.assertIn("Transação não encontrada.", saida.getvalue())
+
     def test_listar_sem_transacoes_informa_lista_vazia(self):
         self.servico.excluir(1)
         saida = StringIO()
