@@ -1,8 +1,8 @@
 from decimal import Decimal
 from typing import Optional
 
-from financeiro.dominio.modelos import Usuario
-from financeiro.dominio.validacao import ler_id, ler_valor, validar_tipo
+from financeiro.domain.modelos import Usuario
+from financeiro.domain.validacao import ler_id, ler_valor, validar_tipo
 
 
 def formatar_moeda(valor: Decimal) -> str:

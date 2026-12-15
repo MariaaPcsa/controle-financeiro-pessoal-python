@@ -2,7 +2,7 @@ import unittest
 from dataclasses import FrozenInstanceError
 from decimal import Decimal
 
-from financeiro.dominio.modelos import Transacao, Usuario
+from financeiro.domain.modelos import Transacao, Usuario
 
 
 class TestUsuario(unittest.TestCase):

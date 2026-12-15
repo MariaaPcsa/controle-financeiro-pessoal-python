@@ -3,19 +3,19 @@ import unittest
 from decimal import Decimal
 from typing import Dict, Optional, Sequence, Tuple
 
-from financeiro.dominio.contratos import (
+from financeiro.domain.contratos import (
     ContratoGeradorResumo,
     ContratoRepositorioLeitura,
     ContratoRepositorioEscrita,
     ContratoRepositorioTransacoes,
 )
-from financeiro.dominio.modelos import Transacao
-from financeiro.dominio.relatorios import (
+from financeiro.domain.modelos import Transacao
+from financeiro.domain.relatorios import (
     GeradorResumoFinanceiroAssincrono,
     ResumoFinanceiro,
 )
-from financeiro.dominio.servico import GerenciadorTransacoes
-from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
+from financeiro.domain.servico import GerenciadorTransacoes
+from financeiro.infrastructure.repositorio import RepositorioTransacoesEmMemoria
 
 
 class RepositorioAlternativo(ContratoRepositorioTransacoes):

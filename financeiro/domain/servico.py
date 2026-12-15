@@ -2,12 +2,12 @@ from dataclasses import replace
 from decimal import Decimal
 from typing import Optional, Tuple
 
-from financeiro.dominio.contratos import (
+from financeiro.domain.contratos import (
     ContratoRepositorioTransacoes,
     ContratoServicoTransacoes,
 )
-from financeiro.dominio.modelos import Transacao
-from financeiro.dominio.validacao import validar_texto, validar_tipo, validar_valor
+from financeiro.domain.modelos import Transacao
+from financeiro.domain.validacao import validar_texto, validar_tipo, validar_valor
 
 
 class GerenciadorTransacoes(ContratoServicoTransacoes):

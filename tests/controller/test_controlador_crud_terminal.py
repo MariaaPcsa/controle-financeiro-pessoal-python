@@ -4,12 +4,12 @@ from decimal import Decimal
 from io import StringIO
 from unittest.mock import patch
 
-from financeiro.interface_usuario.apresentador_terminal import ExibidorTerminal
-from financeiro.interface_usuario.controlador_crud_terminal import GerenciadorOperacoesCrud
-from financeiro.interface_usuario.entrada_terminal import ColetorEntradaTerminal
-from financeiro.dominio.relatorios import GeradorResumoFinanceiroAssincrono
-from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
-from financeiro.dominio.servico import GerenciadorTransacoes
+from financeiro.view.apresentador_terminal import ExibidorTerminal
+from financeiro.controller.controlador_crud_terminal import GerenciadorOperacoesCrud
+from financeiro.view.entrada_terminal import ColetorEntradaTerminal
+from financeiro.domain.relatorios import GeradorResumoFinanceiroAssincrono
+from financeiro.infrastructure.repositorio import RepositorioTransacoesEmMemoria
+from financeiro.domain.servico import GerenciadorTransacoes
 
 
 class TestGerenciadorOperacoesCrud(unittest.TestCase):

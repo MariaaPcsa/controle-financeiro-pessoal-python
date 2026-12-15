@@ -2,13 +2,13 @@ import asyncio
 import unittest
 from decimal import Decimal
 
-from financeiro.dominio.modelos import Transacao
-from financeiro.dominio.relatorios import (
+from financeiro.domain.modelos import Transacao
+from financeiro.domain.relatorios import (
     GeradorResumoFinanceiroAssincrono,
     gerar_resumo_assincrono,
 )
-from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
-from financeiro.dominio.servico import GerenciadorTransacoes
+from financeiro.infrastructure.repositorio import RepositorioTransacoesEmMemoria
+from financeiro.domain.servico import GerenciadorTransacoes
 
 
 class TestGeradorResumoFinanceiroAssincrono(unittest.TestCase):

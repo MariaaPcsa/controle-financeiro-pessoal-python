@@ -28,24 +28,30 @@ SOLID sem adicionar API HTTP, banco de dados ou persistência em arquivos.
 controle_financeiro.py
 
 financeiro/
-├── interface_usuario/
+├── view/
 │   ├── terminal.py
 │   ├── entrada_terminal.py
-│   ├── apresentador_terminal.py
+│   └── apresentador_terminal.py
+├── controller/
 │   └── controlador_crud_terminal.py
-├── dominio/
+├── commands/
+│   ├── adicionar_transacao.py
+│   ├── editar_transacao.py
+│   └── excluir_transacao.py
+├── domain/
 │   ├── contratos.py
 │   ├── modelos.py
 │   ├── servico.py
 │   ├── validacao.py
 │   └── relatorios.py
-└── infraestrutura/
+└── infrastructure/
     └── repositorio.py
 
 tests/
-├── interface_usuario/
-├── dominio/
-└── infraestrutura/
+├── view/
+├── controller/
+├── domain/
+└── infrastructure/
 ```
 
 ## Responsabilidades dos componentes
@@ -70,7 +76,7 @@ tests/
   `RepositorioTransacoesEmMemoria` sem alterar o comportamento esperado.
 - **ISP:** leitura e escrita do repositório são contratos separados.
 - **DIP:** domínio e apresentação dependem dos contratos em
-  `financeiro/dominio/contratos.py`, não diretamente da implementação concreta.
+  `financeiro/domain/contratos.py`, não diretamente da implementação concreta.
 
 Os contratos principais são:
 
@@ -120,9 +126,9 @@ concretas e informa suas dependências aos componentes de domínio e apresentaç
 
 Os testes são separados pelas mesmas camadas da implementação:
 
-- `tests/interface_usuario/`: terminal, entrada, apresentação e operações CRUD.
-- `tests/dominio/`: modelos, serviço, relatórios, validação e testes SOLID.
-- `tests/infraestrutura/`: repositório em memória.
+- `tests/view/` e `tests/controller/`: view e operações CRUD.
+- `tests/domain/`: modelos, serviço, relatórios, validação e testes SOLID.
+- `tests/infrastructure/`: repositório em memória.
 
 Comandos de validação:
 

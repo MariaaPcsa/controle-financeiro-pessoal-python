@@ -1,7 +1,7 @@
 from typing import Dict, Optional, Tuple
 
-from financeiro.dominio.contratos import ContratoRepositorioTransacoes
-from financeiro.dominio.modelos import Transacao
+from financeiro.domain.contratos import ContratoRepositorioTransacoes
+from financeiro.domain.modelos import Transacao
 
 
 class RepositorioTransacoesEmMemoria(ContratoRepositorioTransacoes):

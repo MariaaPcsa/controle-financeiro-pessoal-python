@@ -2,17 +2,17 @@ import asyncio
 from decimal import Decimal
 from typing import Optional
 
-from financeiro.interface_usuario.apresentador_terminal import ExibidorTerminal
-from financeiro.interface_usuario.controlador_crud_terminal import GerenciadorOperacoesCrud
-from financeiro.interface_usuario.entrada_terminal import ColetorEntradaTerminal
-from financeiro.dominio.contratos import (
+from financeiro.view.apresentador_terminal import ExibidorTerminal
+from financeiro.controller.controlador_crud_terminal import GerenciadorOperacoesCrud
+from financeiro.view.entrada_terminal import ColetorEntradaTerminal
+from financeiro.domain.contratos import (
     ContratoGeradorResumo,
     ContratoServicoTransacoes,
 )
-from financeiro.dominio.modelos import Usuario
-from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
-from financeiro.dominio.servico import GerenciadorTransacoes
-from financeiro.dominio.relatorios import GeradorResumoFinanceiroAssincrono
+from financeiro.domain.modelos import Usuario
+from financeiro.infrastructure.repositorio import RepositorioTransacoesEmMemoria
+from financeiro.domain.servico import GerenciadorTransacoes
+from financeiro.domain.relatorios import GeradorResumoFinanceiroAssincrono
 
 
 class AplicacaoControleFinanceiro:

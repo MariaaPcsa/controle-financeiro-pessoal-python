@@ -4,10 +4,10 @@ from abc import ABC, abstractmethod
 from decimal import Decimal
 from typing import TYPE_CHECKING, Optional, Sequence, Tuple
 
-from financeiro.dominio.modelos import Transacao
+from financeiro.domain.modelos import Transacao
 
 if TYPE_CHECKING:
-    from financeiro.dominio.relatorios import ResumoFinanceiro
+    from financeiro.domain.relatorios import ResumoFinanceiro
 
 
 class ContratoRepositorioLeitura(ABC):

@@ -1,7 +1,7 @@
 import unittest
 from decimal import Decimal
 
-from financeiro.dominio.validacao import ler_id, ler_valor
+from financeiro.domain.validacao import ler_id, ler_valor
 
 
 class TestValidacao(unittest.TestCase):

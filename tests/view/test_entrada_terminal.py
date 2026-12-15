@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 from unittest.mock import patch
 
-from financeiro.interface_usuario.entrada_terminal import ColetorEntradaTerminal
+from financeiro.view.entrada_terminal import ColetorEntradaTerminal
 
 
 class TestColetorEntradaTerminal(unittest.TestCase):

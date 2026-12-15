@@ -1,8 +1,8 @@
 import unittest
 from decimal import Decimal
 
-from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
-from financeiro.dominio.servico import GerenciadorTransacoes
+from financeiro.infrastructure.repositorio import RepositorioTransacoesEmMemoria
+from financeiro.domain.servico import GerenciadorTransacoes
 
 
 class TestGerenciadorTransacoes(unittest.TestCase):

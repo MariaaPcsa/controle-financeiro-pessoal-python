@@ -1,7 +1,7 @@
 from decimal import Decimal
 
-from financeiro.dominio.modelos import Transacao
-from financeiro.dominio.relatorios import ResumoFinanceiro
+from financeiro.domain.modelos import Transacao
+from financeiro.domain.relatorios import ResumoFinanceiro
 
 
 def formatar_moeda(valor: Decimal) -> str:

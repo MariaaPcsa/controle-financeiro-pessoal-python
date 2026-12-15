@@ -78,7 +78,7 @@ Também verificam operações CRUD, entradas inválidas,
 alertas financeiros e comportamento do menu. Isso cobre os comportamentos
 testados, mas não representa uma medição percentual de cobertura de linhas.
 Os testes ficam separados por responsabilidade nas pastas
-`tests/interface_usuario/`, `tests/dominio/` e `tests/infraestrutura/`.
+`tests/view/`, `tests/controller/`, `tests/domain/` e `tests/infrastructure/`.
 
 ### Medir a cobertura dos testes
 
@@ -92,7 +92,7 @@ python -m coverage run -m unittest discover -s tests -v
 python -m coverage report -m
 ```
 
-Sem ativar o ambiente virtual:
+### Sem ativar o ambiente virtual
 
 ```powershell
 .\.venv\Scripts\python.exe -m pip install coverage
@@ -150,46 +150,52 @@ Inicie a aplicação, informe seu nome e siga esta sequência no menu:
 O projeto usa uma **arquitetura em camadas simples e modular** e aplica os
 cinco princípios **SOLID**:
 
-- **SRP:** terminal, entrada, apresentação, CRUD, serviço, validação e repositório têm responsabilidades separadas.
+- **SRP:** view, controller, commands, serviço, validação e repositório têm responsabilidades separadas.
 - **OCP:** novas implementações podem ser criadas a partir dos contratos sem alterar os consumidores.
 - **LSP:** `RepositorioTransacoesEmMemoria` e futuras implementações podem substituir `ContratoRepositorioTransacoes` mantendo o mesmo comportamento.
 - **ISP:** os contratos foram divididos em leitura, escrita, serviço financeiro e geração de resumo.
-- **DIP:** apresentação e domínio dependem de contratos abstratos; `controle_financeiro.py` realiza a composição das implementações concretas.
+- **DIP:** domain, view e controller dependem de contratos abstratos; `controle_financeiro.py` realiza a composição das implementações concretas.
 
 | Camada / módulo | Responsabilidade |
 |---|---|
-| Interface do usuário — `financeiro/interface_usuario/` | Coordena o terminal, entrada, apresentação e operações CRUD. |
-| Coordenação — `financeiro/interface_usuario/terminal.py` | Coordena o loop do menu e encaminha as ações. |
-| CRUD — `financeiro/interface_usuario/controlador_crud_terminal.py` | Executa adicionar, listar, editar e excluir. |
-| Domínio — `financeiro/dominio/` | Contém modelos, regras financeiras, validação e relatórios. |
-| Serviço — `financeiro/dominio/servico.py` | Aplica as regras do CRUD e coordena as operações financeiras. |
-| Repositório — `financeiro/infraestrutura/repositorio.py` | Implementa o armazenamento em memória em `RepositorioTransacoesEmMemoria`. |
-| Modelos — `financeiro/dominio/modelos.py` | Representa os dados com `Usuario` e `Transacao`. |
-| Apoio — `financeiro/dominio/validacao.py` e `financeiro/dominio/relatorios.py` | Valida entradas e calcula o resumo financeiro. |
-| Contratos SOLID — `financeiro/dominio/contratos.py` | Define contratos separados para leitura, escrita, serviço financeiro e geração de resumo. |
+| View — `financeiro/view/` | Recebe entradas e apresenta dados no terminal. |
+| Controller — `financeiro/controller/controlador_crud_terminal.py` | Coordena o menu e executa os comandos CRUD. |
+| Commands — `financeiro/commands/` | Contém os comandos de adicionar, editar e excluir transações. |
+| Domínio — `financeiro/domain/` | Contém modelos, regras financeiras, validação e relatórios. |
+| Serviço — `financeiro/domain/servico.py` | Aplica as regras do CRUD e coordena as operações financeiras. |
+| Repositório — `financeiro/infrastructure/repositorio.py` | Implementa o armazenamento em memória em `RepositorioTransacoesEmMemoria`. |
+| Modelos — `financeiro/domain/modelos.py` | Representa os dados com `Usuario` e `Transacao`. |
+| Apoio — `financeiro/domain/validacao.py` e `financeiro/domain/relatorios.py` | Valida entradas e calcula o resumo financeiro. |
+| Contratos SOLID — `financeiro/domain/contratos.py` | Define contratos separados para leitura, escrita, serviço financeiro e geração de resumo. |
 
 A organização por pastas é:
 
 ```text
 financeiro/
-├── interface_usuario/
+├── view/
 │   ├── terminal.py
 │   ├── entrada_terminal.py
-│   ├── apresentador_terminal.py
+│   └── apresentador_terminal.py
+├── controller/
 │   └── controlador_crud_terminal.py
-├── dominio/
+├── commands/
+│   ├── adicionar_transacao.py
+│   ├── editar_transacao.py
+│   └── excluir_transacao.py
+├── domain/
 │   ├── modelos.py
 │   ├── servico.py
 │   ├── validacao.py
 │   ├── relatorios.py
 │   └── contratos.py
-└── infraestrutura/
+└── infrastructure/
     └── repositorio.py
 
 tests/
-├── interface_usuario/
-├── dominio/
-└── infraestrutura/
+├── view/
+├── controller/
+├── domain/
+└── infrastructure/
 ```
 
 O fluxo principal é:
@@ -202,6 +208,8 @@ AplicacaoControleFinanceiro (coordenação)
 ColetorEntradaTerminal + ExibidorTerminal
         ↓
 GerenciadorOperacoesCrud
+        ↓
+Comandos de adicionar, editar ou excluir
         ↓
 GerenciadorTransacoes (regras da aplicação)
         ↓
@@ -225,16 +233,16 @@ arquitetura completa Clean Architecture ou Hexagonal**.
 
 | Conceito | Onde demonstrar |
 |---|---|
-| `if`, `elif`, `else` e `while` | `financeiro/interface_usuario/terminal.py`: menu e repetição da aplicação |
-| Laço `for` | `financeiro/interface_usuario/apresentador_terminal.py` e `financeiro/dominio/relatorios.py`: listagem e categorias |
-| Strings e regex | `financeiro/dominio/validacao.py`: normalização e validação de valores e IDs |
-| Listas e tuplas | `financeiro/dominio/relatorios.py` filtra receitas/despesas em listas; o repositório retorna uma tupla |
-| Conjuntos e dicionários | `financeiro/dominio/modelos.py` define os tipos válidos em um conjunto; `financeiro/infraestrutura/repositorio.py` armazena por ID em dicionário |
+| `if`, `elif`, `else` e `while` | `financeiro/view/terminal.py`: menu e repetição da aplicação |
+| Laço `for` | `financeiro/view/apresentador_terminal.py` e `financeiro/domain/relatorios.py`: listagem e categorias |
+| Strings e regex | `financeiro/domain/validacao.py`: normalização e validação de valores e IDs |
+| Listas e tuplas | `financeiro/domain/relatorios.py` filtra receitas/despesas em listas; o repositório retorna uma tupla |
+| Conjuntos e dicionários | `financeiro/domain/modelos.py` define os tipos válidos em um conjunto; `financeiro/infrastructure/repositorio.py` armazena por ID em dicionário |
 | Funções | Validadores, formatador de moeda e cálculo de relatório |
-| Programação assíncrona | `financeiro/dominio/relatorios.py` executa o cálculo com `asyncio.to_thread`; opção `5` aguarda o resultado |
+| Programação assíncrona | `financeiro/domain/relatorios.py` executa o cálculo com `asyncio.to_thread`; opção `5` aguarda o resultado |
 | SRP e separação de responsabilidades | Consulte [Arquitetura utilizada](#arquitetura-utilizada): cada módulo possui uma responsabilidade principal |
-| TDD e testes unitários | `tests/test_*.py` testam cada responsabilidade e o resumo assíncrono usando `unittest` |
-| Organização de projeto | `financeiro/` separa terminal, serviço, repositório, validação, modelos e relatórios; `controle_financeiro.py` é o ponto de entrada |
+| TDD e testes unitários | `tests/view/`, `tests/controller/`, `tests/domain/` e `tests/infrastructure/` testam cada responsabilidade usando `unittest` |
+| Organização de projeto | `financeiro/` separa view, controller, commands, domain e infrastructure; `controle_financeiro.py` é o ponto de entrada |
 | Aplicação de gestão financeira | O menu oferece o fluxo completo de cadastro, consulta, atualização, exclusão e resumo |
 
 O relatório assíncrono é um exemplo didático: o cálculo é enviado para uma

@@ -4,10 +4,10 @@ from decimal import Decimal
 from io import StringIO
 from unittest.mock import patch
 
-from financeiro.dominio.modelos import Usuario
-from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
-from financeiro.dominio.servico import GerenciadorTransacoes
-from financeiro.interface_usuario.terminal import AplicacaoControleFinanceiro
+from financeiro.domain.modelos import Usuario
+from financeiro.infrastructure.repositorio import RepositorioTransacoesEmMemoria
+from financeiro.domain.servico import GerenciadorTransacoes
+from financeiro.view.terminal import AplicacaoControleFinanceiro
 
 
 class TestAplicacaoControleFinanceiro(unittest.TestCase):

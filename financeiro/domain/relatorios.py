@@ -3,8 +3,8 @@ from dataclasses import dataclass
 from decimal import Decimal
 from typing import Dict, Sequence
 
-from financeiro.dominio.contratos import ContratoGeradorResumo
-from financeiro.dominio.modelos import Transacao
+from financeiro.domain.contratos import ContratoGeradorResumo
+from financeiro.domain.modelos import Transacao
 
 
 @dataclass(frozen=True)

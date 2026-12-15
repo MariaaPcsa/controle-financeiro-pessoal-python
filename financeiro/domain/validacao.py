@@ -1,7 +1,7 @@
 import re
 from decimal import Decimal, InvalidOperation
 
-from financeiro.dominio.modelos import TIPOS_VALIDOS
+from financeiro.domain.modelos import TIPOS_VALIDOS
 
 
 _PADRAO_VALOR = re.compile(r"\d+(?:[,.]\d{1,2})?")

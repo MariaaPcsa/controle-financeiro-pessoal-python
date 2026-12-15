@@ -1,8 +1,8 @@
 import unittest
 from decimal import Decimal
 
-from financeiro.dominio.modelos import Transacao
-from financeiro.infraestrutura.repositorio import RepositorioTransacoesEmMemoria
+from financeiro.domain.modelos import Transacao
+from financeiro.infrastructure.repositorio import RepositorioTransacoesEmMemoria
 
 
 class TestRepositorioTransacoesEmMemoria(unittest.TestCase):

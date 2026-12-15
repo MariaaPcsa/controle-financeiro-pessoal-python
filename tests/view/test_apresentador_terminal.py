@@ -3,9 +3,9 @@ from contextlib import redirect_stdout
 from decimal import Decimal
 from io import StringIO
 
-from financeiro.interface_usuario.apresentador_terminal import ExibidorTerminal
-from financeiro.dominio.modelos import Transacao, Usuario
-from financeiro.dominio.relatorios import ResumoFinanceiro
+from financeiro.view.apresentador_terminal import ExibidorTerminal
+from financeiro.domain.modelos import Transacao, Usuario
+from financeiro.domain.relatorios import ResumoFinanceiro
 
 
 class TestExibidorTerminal(unittest.TestCase):
