@@ -78,7 +78,8 @@ Também verificam operações CRUD, entradas inválidas,
 alertas financeiros e comportamento do menu. Isso cobre os comportamentos
 testados, mas não representa uma medição percentual de cobertura de linhas.
 Os testes ficam separados por responsabilidade nas pastas
-`tests/view/`, `tests/controller/`, `tests/domain/` e `tests/infrastructure/`.
+`tests/view/`, `tests/controller/`, `tests/domain/`, `tests/utils/` e
+`tests/infrastructure/`.
 
 ### Medir a cobertura dos testes
 
@@ -158,12 +159,13 @@ cinco princípios **SOLID**:
 |---|---|
 | View — `financeiro/view/` | Recebe entradas e apresenta dados no terminal. |
 | Controller — `financeiro/controller/controlador_crud_terminal.py` | Coordena o menu e executa os comandos CRUD. |
-| Commands — `financeiro/commands/` | Contém os comandos de adicionar, editar e excluir transações. |
-| Domínio — `financeiro/domain/` | Contém modelos, regras financeiras, validação e relatórios. |
+| Commands — `financeiro/commands/` | Contém os comandos de adicionar, editar, excluir, listar e exibir relatórios. |
+| Domínio — `financeiro/domain/` | Contém modelos, regras financeiras e relatórios. |
 | Serviço — `financeiro/domain/servico.py` | Aplica as regras do CRUD e coordena as operações financeiras. |
 | Repositório — `financeiro/infrastructure/repositorio.py` | Implementa o armazenamento em memória em `RepositorioTransacoesEmMemoria`. |
 | Modelos — `financeiro/domain/modelos.py` | Representa os dados com `Usuario` e `Transacao`. |
-| Apoio — `financeiro/domain/validacao.py` e `financeiro/domain/relatorios.py` | Valida entradas e calcula o resumo financeiro. |
+| Utilidades — `financeiro/utils/` | Contém uma função de validação por módulo. |
+| Relatórios — `financeiro/domain/relatorios.py` | Calcula o resumo financeiro. |
 | Contratos SOLID — `financeiro/domain/contratos.py` | Define contratos separados para leitura, escrita, serviço financeiro e geração de resumo. |
 
 A organização por pastas é:
@@ -179,13 +181,21 @@ financeiro/
 ├── commands/
 │   ├── adicionar_transacao.py
 │   ├── editar_transacao.py
-│   └── excluir_transacao.py
+│   ├── excluir_transacao.py
+│   ├── listar_transacoes.py
+│   └── exibir_relatorios.py
 ├── domain/
 │   ├── modelos.py
 │   ├── servico.py
-│   ├── validacao.py
 │   ├── relatorios.py
 │   └── contratos.py
+├── utils/
+│   ├── __init__.py
+│   ├── ler_id.py
+│   ├── ler_valor.py
+│   ├── validar_tipo.py
+│   ├── validar_valor.py
+│   └── validar_texto.py
 └── infrastructure/
     └── repositorio.py
 
@@ -193,6 +203,7 @@ tests/
 ├── view/
 ├── controller/
 ├── domain/
+├── utils/
 └── infrastructure/
 ```
 
@@ -231,7 +242,7 @@ arquitetura completa Clean Architecture ou Hexagonal**.
 |---|---|
 | `if`, `elif`, `else` e `while` | `financeiro/view/terminal.py`: menu e repetição da aplicação |
 | Laço `for` | `financeiro/view/apresentador_terminal.py` e `financeiro/domain/relatorios.py`: listagem e categorias |
-| Strings e regex | `financeiro/domain/validacao.py`: normalização e validação de valores e IDs |
+| Strings e regex | `financeiro/utils/`: normalização e validação de valores e IDs |
 | Listas e tuplas | `financeiro/domain/relatorios.py` filtra receitas/despesas em listas; o repositório retorna uma tupla |
 | Conjuntos e dicionários | `financeiro/domain/modelos.py` define os tipos válidos em um conjunto; `financeiro/infrastructure/repositorio.py` armazena por ID em dicionário |
 | Funções | Validadores, formatador de moeda e cálculo de relatório |

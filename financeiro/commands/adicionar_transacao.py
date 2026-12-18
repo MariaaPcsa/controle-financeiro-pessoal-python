@@ -1,5 +1,6 @@
 import asyncio
 
+from financeiro.commands.exibir_relatorios import ExibirRelatoriosCommand
 from financeiro.domain.contratos import (
     ContratoGeradorResumo,
     ContratoServicoTransacoes,
@@ -20,13 +21,12 @@ class AdicionarTransacaoCommand:
         self._servico = servico
         self._entrada = entrada
         self._apresentador = apresentador
-        self._gerador_resumo = gerador_resumo
+        self._exibir_relatorios = ExibirRelatoriosCommand(
+            servico, apresentador, gerador_resumo
+        )
 
     async def exibir_resumo(self) -> None:
-        resumo = await self._gerador_resumo.gerar(
-            self._servico.listar()
-        )
-        self._apresentador.exibir_resumo(resumo)
+        await self._exibir_relatorios.execute()
 
     def execute(self) -> None:
         tipo = self._entrada.solicitar_tipo()

@@ -7,7 +7,9 @@ from financeiro.domain.contratos import (
     ContratoServicoTransacoes,
 )
 from financeiro.domain.modelos import Transacao
-from financeiro.domain.validacao import validar_texto, validar_tipo, validar_valor
+from financeiro.utils.validar_texto import validar_texto
+from financeiro.utils.validar_tipo import validar_tipo
+from financeiro.utils.validar_valor import validar_valor
 
 
 class GerenciadorTransacoes(ContratoServicoTransacoes):
